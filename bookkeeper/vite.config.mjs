@@ -3,8 +3,6 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ mode }) => ({
   base: './',
-  // FullCalendar 5's React VDOM initializer must execute before its plugins.
-  optimizeDeps: { rolldownOptions: { moduleTypes: { '.js': 'jsx' } }, exclude: ['@fullcalendar/react', '@fullcalendar/common', '@fullcalendar/daygrid', '@fullcalendar/timegrid', '@fullcalendar/interaction', '@fullcalendar/list'] },
   plugins: [
     {
       name: 'source-jsx',

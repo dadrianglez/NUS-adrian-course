@@ -1,15 +1,28 @@
-# Financial Management System V1
+# Accounting Lah!
 
-This workspace contains the original Bookkeeper checkouts and the implementation plan for the SME financial management application. The V1 financial workflows remain pending.
+Financial reporting for SMEs, built on the open-source Flatlogic Bookkeeper frontend (MIT) and backend (ISC).
 
-## Run the original applications
+| Folder | What it is |
+| --- | --- |
+| `bookkeeper/` | React + Vite frontend |
+| `bookkeeper-backend/` | Express + TypeORM API on PostgreSQL |
 
-Use Node.js 24.11 or later and npm. Start a dedicated PostgreSQL database named `bookkeeper_seed`. Set `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, and `PGDATABASE` before starting the backend. Copy the backend's `.env.example` to `.env`, use a private random `SECRET`, and set `PORT=8080` for the original frontend’s development configuration.
+Screens: Dashboard, Company Profile, Chart of Accounts, Trial Balance, P&L, Cash Flow, Ratios, and Users (admins only).
 
-In `bookkeeper-backend`, run `npm ci` and `npm start`. Startup applies the original PostgreSQL migrations. The upstream README documents the initial administrator requirement. In another terminal, run `npm ci --legacy-peer-deps` and `npm start` in `bookkeeper`, then open `http://127.0.0.1:5173`.
+## Run locally
 
-Run `npm test` in `bookkeeper-backend` for the upstream API tests. Run `npm run build` and `npm test` in `bookkeeper` for the upstream browser suite, which requires Chrome and uses API fixtures.
+Requires Node.js 24.11+ and PostgreSQL 16.
+
+1. Start PostgreSQL. `docker compose up -d` in `bookkeeper-backend` starts one with the defaults from `.env.example`.
+2. Backend: in `bookkeeper-backend`, copy `.env.example` to `.env` and set a random `SECRET`. Then run `npm ci` and `npm start`. Migrations run on startup. The API listens on port 8083.
+3. Optional demo data: `psql -f seeds/demo-fictional.sql` (fictional café chain). The SIA files in `seeds/` load the published SIA Group example.
+4. Frontend: in `bookkeeper`, copy `.env.example` to `.env`, then run `npm ci --legacy-peer-deps` and `npm start`. Open http://127.0.0.1:5173.
+
+## Tests
+
+- Backend: `npm test` in `bookkeeper-backend`.
+- Frontend: `npm run build` and `npm test` in `bookkeeper`. The browser test needs Chrome and uses mocked API responses.
 
 - [Implementation plan](IMPLEMENTATION_PLAN.md)
-- [Progress and blockers](PROGRESS.md)
-- [Third-party license review](THIRD_PARTY_LICENSES.md)
+- [Progress](PROGRESS.md)
+- [Third-party licenses](THIRD_PARTY_LICENSES.md)

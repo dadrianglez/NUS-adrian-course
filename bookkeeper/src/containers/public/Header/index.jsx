@@ -17,18 +17,10 @@ const SECTIONS = [
   [/^\/reports\/profit-loss/, 'Reporting', 'P&L'],
   [/^\/app\/profile/, 'Company', 'Company Profile'],
   [/^\/gl\/accounts/, 'Ledger', 'Chart of Accounts'],
-  [/^\/gl\/subaccounts/, 'Ledger', 'Subaccounts'],
-  [/^\/gl/, 'Ledger', 'General Ledger'],
   [/^\/trial-balance/, 'Ledger', 'Trial Balance'],
   [/^\/cash-flow/, 'Reporting', 'Cash Flow'],
   [/^\/ratios/, 'Reporting', 'Ratios'],
-  [/^\/ar/, 'Receivables', 'Accounts Receivable'],
   [/^\/admin\/users/, 'Admin', 'Users'],
-  [/^\/admin\/organizations/, 'Admin', 'Organizations'],
-  [/^\/admin\/companies/, 'Admin', 'Companies'],
-  [/^\/admin\/roles/, 'Admin', 'Roles'],
-  [/^\/admin\/super-users/, 'Admin', 'Super Users'],
-  [/^\/template/, 'Library', 'Components'],
 ];
 
 export const describeRoute = pathname => {

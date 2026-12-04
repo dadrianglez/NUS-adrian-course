@@ -1,19 +1,17 @@
 {
-  "name": "cp_for_web",
-  "version": "2.0.0",
-  "description": "CP for Web",
+  "name": "accounting-lah-api",
+  "version": "1.0.0",
+  "description": "Accounting Lah! API",
   "main": "dist/index.js",
   "scripts": {
     "migrate:run": "node dist/migrate.js run",
     "migrate:revert": "node dist/migrate.js revert",
-    "test": "npm run build && node test/statements.js && node test/reporting-periods.js && node test/general-ledger.js && node test/session.js && node test/mail.js && node test/account-scope.js",
+    "test": "npm run build && node test/statements.js && node test/reporting-periods.js && node test/financial-validation.js && node test/session.js && node test/mail.js",
     "build": "tsc && npm run copy-templates",
     "start": "node dist/index.js",
     "dev": "nodemon --watch src -e ts,ejs --exec npm run dev:start",
     "dev:start": "npm run build && npm start",
     "migrations:create": "typeorm migration:generate src/migrations/active/Migration -d ormconfig.js",
-    "migrations:run": "node dist/migrate.js run",
-    "heroku-postbuild": "npm install --production",
     "postinstall": "npm run build",
     "copy-templates": "node -e \"require('node:fs').cpSync('src/templates', 'dist/templates', { recursive: true })\""
   },
@@ -44,7 +42,6 @@
     "lodash": "4.18.1",
     "moment": "^2.30.1",
     "nodemailer": "10.6.1",
-    "object-mapper": "^6.0.1",
     "passport": "0.7.0",
     "passport-jwt": "4.0.1",
     "pg": "^8.7.3",
@@ -54,7 +51,6 @@
     "typescript": "~5.9.3"
   },
   "devDependencies": {
-    "nodemon": "3.1.11",
-    "tslint": "^5.20.0"
+    "nodemon": "3.1.11"
   }
 }

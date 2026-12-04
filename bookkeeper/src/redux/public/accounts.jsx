@@ -144,28 +144,6 @@ export function deleteAccount(ids) {
   };
 }
 
-export function spreadBudget(data, account, type = 'account') {
-  return async dispatch => {
-    try {
-      await AccountsApi.spreadBudget(data, account, type);
-    } catch (e) {
-      dispatch(setFlashMessage('Cannot spread budget', 'errorTheme'));
-      throw e;
-    }
-  };
-}
-
-export function getBudget(account, type = 'account') {
-  return async dispatch => {
-    try {
-      return await AccountsApi.getBudget(account, type);
-    } catch (e) {
-      // dispatch(setFlashMessage('Cannot get budget'));
-    }
-  };
-}
-
-
 export function updateFilter(name, value) {
   return async dispatch => {
     try {

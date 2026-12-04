@@ -1,5 +1,5 @@
-// Generates demo-fictional.sql: a completely made-up café chain used only to exercise the app.
-// Nothing here is real data. Run: node demo-fictional-generate.js && psql ... -f demo-fictional.sql
+// Generates seeds/demo-fictional.sql: a completely made-up café chain used only to exercise the app.
+// Nothing here is real data. Run: node demo-fictional-generate.js && psql ... -f seeds/demo-fictional.sql
 // Deterministic: the same seed always produces the same SQL.
 const fs = require("node:fs");
 const path = require("node:path");
@@ -257,4 +257,4 @@ sql += `END $$;
 COMMIT;
 `;
 fs.writeFileSync(path.join(__dirname, "demo-fictional.sql"), sql);
-console.log("wrote demo-fictional.sql");
+console.log("wrote seeds/demo-fictional.sql");

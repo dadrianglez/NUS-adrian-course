@@ -12,21 +12,9 @@ export default {
 export const ADMIN_ROUTES = {
   login: '/login',
   logout: '/logout',
-  organizationsList: '/admin/organizations',
-  organizationsCreate: '/admin/organizations/new',
-  organizationsEdit: '/admin/organizations/:id',
-  superUsersList: '/admin/super-users',
-  superUsersCreate: '/admin/super-users/new',
-  superUsersEdit: '/admin/super-users/:id',
   usersList: '/admin/users',
   usersCreate: '/admin/users/new',
   usersEdit: '/admin/users/:id',
-  companiesList: '/admin/companies',
-  companiesCreate: '/admin/companies/new',
-  companiesEdit: '/admin/companies/:id',
-  rolesList: '/admin/roles',
-  rolesCreate: '/admin/roles/new',
-  rolesEdit: '/admin/roles/:id',
 };
 
 export const PUBLIC_ROUTES = {
@@ -34,85 +22,20 @@ export const PUBLIC_ROUTES = {
   trialBalance: '/trial-balance',
   cashFlow: '/cash-flow',
   ratios: '/ratios',
-  generalLedger: '/gl',
-  generalLedgerInitialize: '/gl/initialize',
-  generalLedgerSpreadBudget: '/gl/accounts/spread-budget',
   generalLedgerAccountsList: '/gl/accounts/list',
   generalLedgerAccountsCreate: '/gl/accounts/new',
   generalLedgerAccountsEdit: '/gl/accounts/:id',
-  generalLedgerSubaccountsList: '/gl/subaccounts/list',
-  generalLedgerSubaccountsCreate: '/gl/subaccounts/new',
-  generalLedgerSubaccountsEdit: '/gl/subaccounts/:id',
   profile: '/profile',
-  accountsReceivable: '/ar',
-  accountsReceivableCustomersList: '/ar/customers/list',
-  accountsReceivableCustomersCreate: '/ar/customers/new',
-  accountsReceivableCustomersEdit: '/ar/customers/:id',
 };
 
 export const APP_ROUTES = {
   profile: '/app/profile',
   dashboard: '/app/dashboard',
-  typography: '/template/core/typography',
-  colors: '/template/core/colors',
-  grid: '/template/core/grid',
-  tablesBasic: '/template/tables/static',
-  tablesDynamic: '/template/tables/dynamic',
-  icons: '/template/ui/icons',
-  badge: '/template/ui/badge',
-  carousel: '/template/ui/carousel',
-  cards: '/template/ui/cards',
-  modal: '/template/ui/modal',
-  notifications: '/template/ui/notifications',
-  navbar: '/template/ui/navbar',
-  tooltips: '/template/ui/tooltips',
-  tabs: '/template/ui/tabs',
-  pagination: '/template/ui/pagination',
-  progress: '/template/ui/progress',
-  widget: '/template/ui/widget',
-  formsElements: '/template/forms/elements',
-  formsValidation: '/template/forms/validation',
-  chartsOverview: '/template/charts/overview',
-  chartsLine: '/template/charts/line',
-  chartsBar: '/template/charts/bar',
-  chartsPie: '/template/charts/pie',
-  googleMap: '/template/maps/google',
-  vectorMap: '/template/maps/vector',
-  calendar: '/template/extra/calendar',
-  invoice: '/template/extra/invoice',
-  loginPage: '/template/extra/loginPage',
-  errorPage: '/template/error/404',
-  gallery: '/template/extra/gallery',
-  searchResult: '/template/extra/search',
-  timeLine: '/template/extra/timeline',
-  documentation: '/documentation',
-  documentationPages: '/documentation/pages',
-  documentationOverview: '/documentation/getting-started/overview',
-  documentationLicences: '/documentation/getting-started/licences',
-  documentationQuickStart: '/documentation/getting-started/quick-start',
-  documentationComponentsTypography: '/documentation/components/typography',
-  documentationComponentsWidget: '/documentation/components/widget',
-  documentationComponentsHeader: '/documentation/components/header',
-  documentationComponentsSidebar: '/documentation/components/sidebar',
-  documentationComponentsButtons: '/documentation/components/buttons',
-  documentationLibs: '/documentation/libs',
 };
 
 export const BASE_USER_ROLES = {
   superUser: 'SUPER_USER',
   admin: 'ADMINISTRATOR',
-};
-
-export const ROLES_PERMISSIONS = {
-  pGeneralLedger: 'General Ledger',
-  pJobCost: 'Jobs',
-};
-
-export const ROLES_PERMISSION_VALUES = {
-  create: 'create',
-  read: 'read',
-  update: 'update',
-  delete: 'delete',
 };
 
 export const ACCOUNT_RESTRICTIONS = [
