@@ -7,14 +7,11 @@ import user from './user';
 
 import dictionaries from './dictionaries';
 import organizations from './admin/organizations';
-import superUsers from './admin/superUsers';
 import users from './admin/users';
 import companies from './admin/companies';
 import roles from './admin/roles';
 
 import accounts from './public/accounts';
-import subAccounts from './public/subAccounts';
-import customers from './public/customers';
 
 function cleanState(state) {
   return {
@@ -29,13 +26,10 @@ const createReducer = (asyncReducers = {}) => {
     user,
     dictionaries,
     organizations,
-    superUsers,
     users,
     companies,
     roles,
     accounts,
-    subAccounts,
-    customers,
     ...asyncReducers,
   });
 };
@@ -55,6 +49,9 @@ export function configureStore(initialState) {
     enhancers.push(window.__REDUX_DEVTOOLS_EXTENSION__());
   }
 
+  if (import.meta.env.MODE === 'pages') {
+    return createStore(createReducer(), { user: { company: { id: 1, name: 'Example Company (fictional)', currency: 'SGD' } } }, compose(...enhancers));
+  }
   const savedStore = localStorage.getItem('store') && JSON.parse(localStorage.getItem('store') || '');
 
   if (savedStore) {
@@ -69,7 +66,7 @@ export function configureStore(initialState) {
 
 export const store = configureStore();
 
-store.subscribe(() => {
+if (import.meta.env.MODE !== 'pages') store.subscribe(() => {
   const state = cleanState(store.getState());
   localStorage.setItem('store', JSON.stringify(state));
 });

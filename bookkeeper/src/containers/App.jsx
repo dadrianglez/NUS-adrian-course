@@ -3,6 +3,7 @@ import * as T from 'prop-types';
 import { HashRouter, Switch, Route, Redirect } from 'react-router-dom';
 import { MuiThemeProvider, withStyles } from '@material-ui/core';
 
+import CoursePreview from './CoursePreview';
 import ProtectedRoute from './ProtectedRoute';
 import ProtectedArea from './ProtectedArea';
 import Notification from './Notification';
@@ -41,7 +42,7 @@ function App({ classes }) {
     <HashRouter>
       <MuiThemeProvider theme={theme}>
         <div className={classes.root}>
-          <Switch>
+          {import.meta.env.MODE === 'pages' ? <CoursePreview /> : <Switch>
             <Route exact path="/login" component={Login} />
             <Route exact path="/logout" component={Logout} />
             <Route exact path="/password/set" component={SetPassword} />
@@ -80,7 +81,7 @@ function App({ classes }) {
                 </Layout>
               )}
             />
-          </Switch>
+          </Switch>}
         </div>
         <Notification />
       </MuiThemeProvider>

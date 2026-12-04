@@ -1,3 +1,4 @@
+import { courseReport } from './courseReport';
 import axios from 'axios';
 
 import { isEmpty } from '../services/string';
@@ -29,6 +30,7 @@ export default class Api {
   }
 
   static request(method, url, body, config = {}) {
+    if (import.meta.env.MODE === 'pages') return courseReport(method, url, body);
     let apiUrl = url;
     if (apiUrl.indexOf('http') !== 0) {
       apiUrl = `${config.baseUrl || Api.baseUrl}${apiUrl}`;
