@@ -1,0 +1,216 @@
+:root {
+    --ink: #0A1631;
+    --ink-soft: #1B2550;
+    --canvas: #F4F5FA;
+    --surface: #FFFFFF;
+    --sunken: #EEF0F7;
+    --line: #E7E9F1;
+    --line-strong: #D5D9E5;
+    --text: #0B1220;
+    --muted: #5B6278;
+    --subtle: #8A90A4;
+    --accent: #4353FF;
+    --accent-strong: #2F3DE0;
+    --accent-soft: #ECEEFF;
+    --signal: #D9200F;
+    --positive: #047857;
+    --positive-tint: #E3F7EE;
+    --negative-tint: #FDECEA;
+    --warning: #B45309;
+    --warning-tint: #FEF3E2;
+    --radius: 12px;
+    --radius-lg: 22px;
+    --shadow: 0 1px 2px rgba(17, 24, 64, 0.04), 0 6px 20px -8px rgba(17, 24, 64, 0.08);
+    --shadow-raised: 0 2px 6px rgba(17, 24, 64, 0.06), 0 24px 48px -20px rgba(17, 24, 64, 0.28);
+    --font: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    --num: 'Geist', 'Inter', -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+    background: var(--canvas);
+    color: var(--text);
+    font-family: var(--font);
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ---------- Wordmark ---------- */
+.app-wordmark {
+    display: block;
+    width: 150px;
+    max-width: 100%;
+    height: 40px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* ---------- Page content: raw HTML inside screens ---------- */
+.al-content {
+    max-width: 1180px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.al-content section > h2,
+.al-content h2[id] {
+    font-size: 2.125rem;
+    line-height: 1.1;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    margin: 0 0 6px;
+    color: var(--text);
+}
+
+.al-content h3 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 40px 0 4px;
+    color: var(--text);
+}
+
+.al-content h3 + p {
+    margin-top: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.al-content p {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.al-content a:not(.MuiButtonBase-root) {
+    color: var(--accent);
+    font-weight: 550;
+    text-decoration: underline;
+    text-decoration-color: rgba(67, 83, 255, 0.3);
+    text-underline-offset: 3px;
+    transition: text-decoration-color .2s ease;
+}
+.al-content a:not(.MuiButtonBase-root):hover { color: var(--accent-strong); text-decoration-color: currentColor; }
+
+/* Alerts read as plain text with a small marker: no boxes, no pills */
+.al-content [role="alert"] {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 12px 0;
+    padding: 0;
+    background: none;
+    color: #A3190B;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+.al-content [role="alert"]::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--signal);
+    transform: translateY(-1px);
+}
+
+.al-content [role="status"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--subtle);
+    font-size: 0.875rem;
+}
+.al-content [role="status"]::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-strong);
+    border-top-color: var(--accent);
+    animation: al-spin .8s linear infinite;
+}
+@keyframes al-spin { to { transform: rotate(360deg); } }
+
+/* Definition lists (profile details) */
+.al-content dl {
+    display: grid;
+    grid-template-columns: minmax(140px, 200px) 1fr;
+    margin: 24px 0 0;
+    border-top: 1px solid var(--line);
+}
+.al-content dt, .al-content dd {
+    margin: 0;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9375rem;
+}
+.al-content dt { color: var(--muted); }
+.al-content dd { color: var(--text); font-weight: 500; }
+.al-content dl > :nth-last-child(-n + 2) { border-bottom: 0; }
+
+/* Tables sitting directly in content: give them breathing room */
+.al-content .MuiTableContainer-root { margin-top: 16px; }
+.al-content .MuiTableCell-alignRight,
+.al-content .MuiTableCell-alignRight strong { font-family: var(--num); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.al-content .MuiTableCell-head.MuiTableCell-alignRight { font-family: var(--font); }
+.al-content .MuiTableBody-root strong { font-weight: 600; color: var(--text); }
+.al-content .MuiTableBody-root tr:has(strong) { background: #F7F8FD; }
+
+/* ---------- Numbers & money ---------- */
+.al-num, .al-amount {
+    font-family: var(--num);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+.al-amount--neg { color: var(--signal) !important; }
+.al-amount--pos { color: var(--positive) !important; }
+.al-amount__ccy {
+    font-family: var(--font);
+    font-size: 0.72em;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--subtle);
+    margin-right: 0.35em;
+    vertical-align: 0.08em;
+}
+.al-amount--neg .al-amount__ccy { color: inherit; opacity: .75; }
+
+/* Form controls inline in content */
+.al-content .MuiFormControl-marginNormal { margin-top: 20px; margin-bottom: 8px; }
+
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Scrollbars ---------- */
+* { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Toasts ---------- */
+.Toastify__toast {
+    border-radius: 16px !important;
+    font-family: var(--font) !important;
+    box-shadow: var(--shadow-raised) !important;
+    padding: 14px 16px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

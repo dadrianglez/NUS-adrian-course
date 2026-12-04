@@ -1,0 +1,6 @@
+.env
+node_modules
+dist
+README_DEV.md
+.idea
+*.iml
